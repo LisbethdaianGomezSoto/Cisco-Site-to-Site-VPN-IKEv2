@@ -1,0 +1,9 @@
+# Archivos temporales de GNS3
+*.net
+*.lock
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Capturas no seleccionadas / temporales
+evidencias/tmp/
