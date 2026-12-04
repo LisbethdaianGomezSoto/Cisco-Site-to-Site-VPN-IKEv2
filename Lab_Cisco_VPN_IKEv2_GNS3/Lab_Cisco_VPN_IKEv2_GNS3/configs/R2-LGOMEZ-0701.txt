@@ -1,0 +1,32 @@
+! R2-LGOMEZ-0701 — EXTRACTO DOCUMENTADO
+! No es un running-config completo. Contrastar con el equipo antes de entregar.
+
+hostname R2-LGOMEZ-0701
+
+interface FastEthernet0/0
+ description WAN HACIA ISP
+ ip address 200.7.1.6 255.255.255.252
+ ip nat outside
+
+interface FastEthernet0/1
+ description LAN SERVIDOR
+ ip address 10.7.1.65 255.255.255.224
+ ip nat inside
+
+interface Tunnel0
+ description VPN HACIA ROUTER-1
+ ip address 10.7.1.98 255.255.255.252
+ tunnel source FastEthernet0/0
+ tunnel mode ipsec ipv4
+ tunnel destination 200.7.1.2
+ tunnel protection ipsec profile IPSEC-0701
+
+ip route 0.0.0.0 0.0.0.0 200.7.1.5
+ip route 10.7.1.0 255.255.255.192 10.7.1.97
+
+ip access-list standard NAT-LAN
+ permit 10.7.1.64 0.0.0.31
+ip nat inside source list NAT-LAN interface FastEthernet0/0 overload
+
+! Completar aquí con la configuración IKEv2/IPsec exacta exportada del router.
+! No publiques la PSK en un repositorio público.

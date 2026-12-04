@@ -1,0 +1,22 @@
+! SW1-LGOMEZ-0701 — EXTRACTO FUNCIONAL CONOCIDO
+! Confirmar los números de interfaz en el switch antes de entregar.
+
+hostname SW1-LGOMEZ-0701
+
+vlan 10
+ name USUARIOS
+
+! Enlace troncal hacia R1
+interface GigabitEthernet0/0
+ switchport mode trunk
+ switchport trunk allowed vlan 10
+
+! Puerto de acceso para PC-usuarios
+interface GigabitEthernet0/1
+ switchport mode access
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+ spanning-tree portfast
